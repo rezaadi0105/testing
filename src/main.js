@@ -5,18 +5,26 @@ const logger = {
     this.console = document.getElementById('console');
   },
   info(msg) {
-    this.log('[+]', `${msg}`);
+    this.log('[+]', `${msg}`, 'log-info');
   },
   error(msg) {
-    this.log('[-]', `${msg}`);
+    this.log('[-]', `${msg}`, 'log-error');
   },
   debug(msg) {
-    if (this.verbose) this.log('[*]', `${msg}`);
+    if (this.verbose) this.log('[*]', `${msg}`, 'log-debug');
   },
-  log(prefix, msg) {
+  log(prefix, msg, colorClass = '') {
     if (!this.console) return;
 
-    this.console.append(`${prefix} ${String(msg).replace(/\n/g, `\n${prefix} `)}\n`);
+    const lineText = `${prefix} ${String(msg).replace(/\n/g, `\n${prefix} `)}\n`;
+    if (colorClass) {
+      const span = document.createElement('span');
+      span.className = colorClass;
+      span.textContent = lineText;
+      this.console.appendChild(span);
+    } else {
+      this.console.appendChild(document.createTextNode(lineText));
+    }
     this.console.scrollTop = this.console.scrollHeight;
   },
 };
@@ -44,6 +52,7 @@ window.onunhandledrejection = function (event) {
   }
 
   logger.error(msg);
+  window.wobkotExploitFail('Exploit failed, shutdown your console then try again !!');
 };
 
 function load_script(src) {
