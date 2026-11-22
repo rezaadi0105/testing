@@ -151,11 +151,45 @@ async function post_jailbreak() {
   kview(sysent_661_addr).setBInt(8, sy_call, true);
   kview(sysent_661_addr).setUint32(0x2c, sy_thrcnt, true);
 
+  await sleep(200);
   await load_bin();
 }
 
-async function load_bin() {
-  const bin_u8 = await load_file('src/ps4/payload.bin');
+function resolvePayloadPath() {
+  let selected = 'goldhen';
+
+  if (typeof window !== 'undefined' && typeof window.getSelectedPayloadPath === 'function') {
+    return window.getSelectedPayloadPath();
+  }
+
+  if (typeof window !== 'undefined' && window.wobkotPayload) {
+    selected = String(window.wobkotPayload).toLowerCase();
+  } else {
+    try {
+      const saved = localStorage.getItem('wobkot_payload');
+      if (saved) selected = String(saved).toLowerCase();
+    } catch (e) {}
+  }
+
+  switch (selected) {
+    case 'nexhen':
+      return 'src/payload/hen/nexhen.bin';
+    case 'goldhen':
+    default:
+      return 'src/payload/hen/goldhen.bin';
+  }
+}
+
+async function run_bin_payload(payloadPath, options) {
+  const opts = options || {};
+  const recordSuccess = opts.recordSuccess !== false;
+
+  if (!payloadPath) {
+    throw new Error('Payload path is empty');
+  }
+
+  logger.info(`Loading payload: ${payloadPath}`);
+  const bin_u8 = await load_file(payloadPath);
 
   const size = bin_u8.length.alignUp(PAGE_SIZE);
   const prot = PROT_READ | PROT_WRITE | PROT_EXEC;
@@ -172,6 +206,7 @@ async function load_bin() {
   const pthread_addr_addr = mem.alloc(8);
 
   if (fn.pthread_create.invoke(pthread_addr_addr, 0, entry_addr, 0)) {
+    mem.free(pthread_addr_addr);
     throw new Error('Unable to create bin thread !!');
   }
 
@@ -183,6 +218,8 @@ async function load_bin() {
   const ret_addr = mem.alloc(8);
 
   if (fn.pthread_join.invoke(pthread_addr, ret_addr)) {
+    mem.free(ret_addr);
+    mem.free(pthread_addr_addr);
     throw new Error(`Unable to join thread ${pthread_id} !!`);
   }
 
@@ -190,7 +227,37 @@ async function load_bin() {
 
   logger.info(`bin returned ${ret} !!`);
 
+  mem.free(ret_addr);
   mem.free(pthread_addr_addr);
+  await sleep(100);
+
+  if (recordSuccess && typeof window !== 'undefined') {
+    if (typeof window.wobkotSetHenActive === 'function') {
+      window.wobkotSetHenActive(true);
+    }
+    if (typeof window.wobkotExploitSuccess === 'function') {
+      window.wobkotExploitSuccess('Payload injected');
+    }
+  }
+
+  return ret;
+}
+
+async function load_bin() {
+  const payloadPath = resolvePayloadPath();
+  return run_bin_payload(payloadPath, { recordSuccess: true });
+}
+
+if (typeof window !== 'undefined') {
+  window.wobkotInjectAddon = function (path, key) {
+    const addonKey = key || (typeof window.wobkotGetSelectedAddon === 'function' ? window.wobkotGetSelectedAddon() : 'addon');
+    const addonPath = path || (typeof window.wobkotGetSelectedAddonPath === 'function' ? window.wobkotGetSelectedAddonPath() : '');
+    if (!addonPath) {
+      return Promise.reject(new Error('No addon payload path selected'));
+    }
+    logger.info(`Injecting addon payload (${addonKey}): ${addonPath}`);
+    return run_bin_payload(addonPath, { recordSuccess: false });
+  };
 }
 
 const impl_map = {
