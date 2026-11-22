@@ -1,0 +1,20 @@
+CACHE MANIFEST
+# v1
+# Generated on 2026-12-25 12:24:07.225750
+
+CACHE:
+cache.html
+index.html
+src/kernel.js
+src/main.js
+src/misc.js
+src/payload/goldhen.bin
+src/payload/nexhen.bin
+src/ps4/afterglow.js
+src/ps4/impl.js
+src/thread.js
+src/userland.js
+src/worker.js
+
+NETWORK:
+*
