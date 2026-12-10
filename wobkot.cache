@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v1
-# Generated on 2026-12-08 12:59:54.267014
+# Generated on 2026-12-10 19:26:13.790996
 
 CACHE:
 cache.html
@@ -14,7 +14,8 @@ src/thread.js
 src/main.js
 src/ps4/afterglow.js
 src/ps4/impl.js
-src/ps4/payload.bin
+src/ps4/nexhen.bin
+src/ps4/goldhen.bin
 src/ps5/relapse.js
 src/ps5/impl.js
 

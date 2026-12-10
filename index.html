@@ -184,6 +184,14 @@
 
       <div class="top-controls">
         <div class="control-picker">
+          <label for="payload-select" data-i18n="payloadLabel">Payload</label>
+          <select id="payload-select" class="control-select" aria-label="Select Payload / Pilih Payload">
+            <option value="goldhen" selected>GoldHEN</option>
+            <option value="nexhen">nexHEN</option>
+          </select>
+        </div>
+
+        <div class="control-picker">
           <label for="lang-select" data-i18n="langLabel">Lang</label>
           <select id="lang-select" class="control-select" aria-label="Select Language / Pilih Bahasa">
             <option value="en">EN · English</option>
@@ -245,16 +253,23 @@
   </main>
 
   <script>
-    // Language Switcher (EN / ID) & Clock Logic
+    // Language Switcher (EN / ID), Payload Switcher, & Clock Logic
     (function () {
       var currentLang = "en";
       var langSelect = document.getElementById("lang-select");
+      var payloadSelect = document.getElementById("payload-select");
       var timeNode = document.getElementById("system-time");
       var dateNode = document.getElementById("system-date");
+
+      var PAYLOAD_PATHS = {
+        goldhen: "src/ps4/goldhen.bin",
+        nexhen: "src/ps4/nexhen.bin"
+      };
 
       var translations = {
         en: {
           brandSub: "Console utility interface",
+          payloadLabel: "Payload",
           langLabel: "Lang",
           hostStatus: "HOST INTERFACE READY",
           heroTitle: "System <span>Console</span>",
@@ -277,6 +292,7 @@
         },
         id: {
           brandSub: "Antarmuka utilitas konsol",
+          payloadLabel: "Payload",
           langLabel: "Bahasa",
           hostStatus: "ANTARMUKA HOST SIAP",
           heroTitle: "Konsol <span>Sistem</span>",
@@ -298,6 +314,40 @@
           ]
         }
       };
+
+      function getCurrentPayloadKey() {
+        var val = payloadSelect ? payloadSelect.value : "goldhen";
+        return PAYLOAD_PATHS[val] ? val : "goldhen";
+      }
+
+      function setPayload(key, persist) {
+        var safeKey = PAYLOAD_PATHS[key] ? key : "goldhen";
+        if (payloadSelect) payloadSelect.value = safeKey;
+        window.wobkotPayload = safeKey;
+        window.wobkotPayloadPath = PAYLOAD_PATHS[safeKey];
+        if (persist !== false) {
+          try {
+            localStorage.setItem("wobkot_payload", safeKey);
+          } catch (e) {}
+        }
+      }
+
+      window.getSelectedPayloadPath = function () {
+        return PAYLOAD_PATHS[getCurrentPayloadKey()];
+      };
+
+      if (payloadSelect) {
+        payloadSelect.addEventListener("change", function () {
+          setPayload(this.value, true);
+        });
+      }
+
+      try {
+        var savedPayload = localStorage.getItem("wobkot_payload");
+        setPayload(savedPayload || "goldhen", false);
+      } catch (e) {
+        setPayload("goldhen", false);
+      }
 
       function updateSystemClock() {
         var now = new Date();
