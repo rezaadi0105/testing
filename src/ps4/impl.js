@@ -130,7 +130,7 @@ async function post_jailbreak() {
   const exec_fd = fn.jitshm_create.invoke(0, size, prot);
   logger.debug(`exec_fd: ${exec_fd}`);
   if (exec_fd === -1) {
-    throw new SyscallError('Unablet to create JIT shared memory with rwx !!');
+    throw new SyscallError('Unable to create JIT shared memory with rwx !!');
   }
 
   const mapping_addr = new BInt('0x920100000');
@@ -723,7 +723,7 @@ const impl_map = {
       },
       get wk_PUSH_QWORD_PTR_RBX_JMP_QWORD_PTR_RAX() {
         return webkit_base.add(0x25d6998);
-      }
+      },
     },
     0x50: {
       k_kl_lock: 0xe6c20,
