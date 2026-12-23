@@ -723,7 +723,7 @@ const impl_map = {
       },
       get wk_PUSH_QWORD_PTR_RBX_JMP_QWORD_PTR_RAX() {
         return webkit_base.add(0x25d6998);
-      }
+      },
     },
     0x50: {
       k_kl_lock: 0xe6c20,
