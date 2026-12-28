@@ -91,7 +91,7 @@
     .intro { max-width: 650px; margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
 
     /* =========================================================
-       INLINE CACHE OVERLAY WITH PROGRESS BAR
+       MINIMALIST MODERN CACHE BAR (AUTO LOAD main.js)
        ========================================================= */
     .cache-overlay {
       position: fixed;
@@ -101,40 +101,77 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(5, 9, 18, .86);
-      backdrop-filter: blur(12px);
+      background: rgba(5, 9, 18, .78);
+      opacity: 0;
+      transition: opacity .25s ease;
     }
-    .cache-overlay.is-visible { display: flex; }
+    .cache-overlay.is-visible {
+      display: flex;
+      opacity: 1;
+    }
     .cache-box {
-      width: min(440px, 100%);
-      padding: 24px 22px;
-      border: 1px solid var(--accent-border);
-      border-radius: 18px;
-      background: linear-gradient(160deg, var(--panel), var(--panel-2));
-      box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
-      text-align: center;
+      width: min(340px, 100%);
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
     }
-    .cache-title {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 750;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--accent);
+    .cache-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .cache-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .cache-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+      animation: cachePulse 1.4s ease-in-out infinite;
+    }
+    .cache-overlay.is-done .cache-dot {
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: none;
+    }
+    .cache-overlay.is-error .cache-dot {
+      background: var(--fail);
+      box-shadow: 0 0 10px var(--fail);
+      animation: none;
     }
     .cache-msg {
-      margin: 0 0 18px;
-      font-size: 14px;
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--text);
-      font-variant-numeric: tabular-nums;
-      min-height: 21px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    .cache-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .cache-overlay.is-done .cache-pct { color: var(--success); }
+    .cache-overlay.is-error .cache-pct { color: var(--fail); }
     .cache-track {
       width: 100%;
-      height: 8px;
+      height: 4px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, .45);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .07);
       overflow: hidden;
     }
     .cache-fill {
@@ -142,15 +179,14 @@
       width: 0%;
       border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 14px var(--accent-glow);
-      transition: width .2s ease;
+      transition: width .18s linear, background-color .2s ease;
     }
-    .cache-pct {
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-      font-variant-numeric: tabular-nums;
+    .cache-overlay.is-done .cache-fill { background: var(--success); }
+    .cache-overlay.is-error .cache-fill { background: var(--fail); }
+
+    @keyframes cachePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.85); }
     }
 
     /* =========================================================
@@ -289,15 +325,19 @@
   </style>
 </head>
 <body>
-  <!-- Inline Offline Cache Overlay -->
+  <!-- Minimalist Offline Cache Overlay -->
   <div id="cache-overlay" class="cache-overlay" role="dialog" aria-live="polite" aria-label="Offline Cache">
     <div class="cache-box">
-      <p class="cache-title" data-i18n="cacheTitle">Offline Cache</p>
-      <p id="cache-msg" class="cache-msg">Preparing Offline Cache ...</p>
+      <div class="cache-head">
+        <div class="cache-title-wrap">
+          <span class="cache-dot" aria-hidden="true"></span>
+          <p id="cache-msg" class="cache-msg">Preparing cache...</p>
+        </div>
+        <span id="cache-pct" class="cache-pct">0%</span>
+      </div>
       <div class="cache-track">
         <div id="cache-fill" class="cache-fill"></div>
       </div>
-      <div id="cache-pct" class="cache-pct">0%</div>
     </div>
   </div>
 
@@ -485,9 +525,9 @@
         termFootRight: "Keep this page open while running",
         footerText: "Credits: " + creditsBase,
         cacheTitle: "Offline Cache",
-        cacheInstalling: "Installing Offline Cache ...",
-        cacheSuccess: "Cache Installed Successfully ✔",
-        cacheError: "Cache installation failed"
+        cacheInstalling: "Caching offline files...",
+        cacheSuccess: "Offline ready",
+        cacheError: "Cache error"
       },
       id: {
         brandSub: "Antarmuka utilitas konsol",
@@ -513,9 +553,9 @@
         termFootRight: "Biarkan halaman ini tetap terbuka saat berjalan",
         footerText: "Kredit: " + creditsBase,
         cacheTitle: "Cache Offline",
-        cacheInstalling: "Memasang Cache Offline ...",
-        cacheSuccess: "Cache Berhasil Dipasang ✔",
-        cacheError: "Gagal memasang cache"
+        cacheInstalling: "Menyimpan file offline...",
+        cacheSuccess: "Siap offline",
+        cacheError: "Gagal cache"
       }
     };
 
@@ -632,9 +672,9 @@
       return {
         defaultSuccessMsg: "Exploit succeeded", defaultFailMsg: "Exploit failed",
         resetStatsMsg: "Success rate, success, and fail counters reset",
-        cacheInstalling: "Installing Offline Cache ...",
-        cacheSuccess: "Cache Installed Successfully ✔",
-        cacheError: "Cache installation failed"
+        cacheInstalling: "Caching offline files...",
+        cacheSuccess: "Offline ready",
+        cacheError: "Cache error"
       };
     }
 
@@ -725,17 +765,23 @@
     if (savedLang) { applyLang(savedLang); } else { renderStats(); }
 
     /* =========================================================
-       INLINE APPLICATION CACHE + AUTO LOAD src/main.js
+       MINIMALIST APPLICATION CACHE + AUTO LOAD src/main.js
        ========================================================= */
+    var MAIN_LOAD_DELAY = 1500;
     var mainLoaded = false;
+    var mainTimer = null;
+
     function loadMainScript() {
-      if (mainLoaded) return;
-      mainLoaded = true;
-      setTimeout(function () {
+      if (mainLoaded || mainTimer !== null) return;
+      mainTimer = setTimeout(function () {
+        mainTimer = null;
+        if (mainLoaded) return;
+        mainLoaded = true;
         var s = document.createElement("script");
         s.src = "src/main.js";
+        s.async = true;
         document.body.appendChild(s);
-      }, 1500);
+      }, MAIN_LOAD_DELAY);
     }
 
     var cacheOverlay = document.getElementById("cache-overlay");
@@ -744,23 +790,38 @@
     var cachePct = document.getElementById("cache-pct");
 
     function showCacheOverlay() {
-      if (cacheOverlay) cacheOverlay.classList.add("is-visible");
+      if (!cacheOverlay) return;
+      cacheOverlay.classList.remove("is-done", "is-error");
+      cacheOverlay.classList.add("is-visible");
     }
     function hideCacheOverlay() {
-      if (cacheOverlay) cacheOverlay.classList.remove("is-visible");
+      if (!cacheOverlay) return;
+      cacheOverlay.style.opacity = "0";
+      setTimeout(function () {
+        cacheOverlay.classList.remove("is-visible", "is-done", "is-error");
+        cacheOverlay.style.opacity = "";
+      }, 220);
     }
-    function setCacheUI(percent, text) {
+    function setCacheUI(percent, text, state) {
       if (cacheMsg && text) cacheMsg.textContent = text;
       if (cacheFill) cacheFill.style.width = percent + "%";
       if (cachePct) cachePct.textContent = percent + "%";
+      if (cacheOverlay) {
+        cacheOverlay.classList.toggle("is-done", state === "done");
+        cacheOverlay.classList.toggle("is-error", state === "error");
+      }
     }
 
-    function onCacheComplete() {
-      setCacheUI(100, dict().cacheSuccess);
+    function finishCacheAndLoad(isSuccess) {
+      if (isSuccess) {
+        setCacheUI(100, dict().cacheSuccess, "done");
+      } else {
+        setCacheUI(0, dict().cacheError, "error");
+      }
       setTimeout(function () {
         hideCacheOverlay();
         loadMainScript();
-      }, 1000);
+      }, isSuccess ? 450 : 900);
     }
 
     var appCache = window.applicationCache;
@@ -782,12 +843,13 @@
 
       appCache.addEventListener("cached", function () {
         isCaching = true;
-        onCacheComplete();
+        finishCacheAndLoad(true);
       }, false);
 
       appCache.addEventListener("updateready", function () {
         isCaching = true;
-        onCacheComplete();
+        try { appCache.swapCache(); } catch (e) {}
+        finishCacheAndLoad(true);
       }, false);
 
       appCache.addEventListener("noupdate", function () {
@@ -802,11 +864,7 @@
 
       appCache.addEventListener("error", function () {
         if (isCaching) {
-          setCacheUI(0, dict().cacheError);
-          setTimeout(function () {
-            hideCacheOverlay();
-            loadMainScript();
-          }, 2000);
+          finishCacheAndLoad(false);
         } else {
           hideCacheOverlay();
           loadMainScript();
