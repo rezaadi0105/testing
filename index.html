@@ -283,6 +283,14 @@
       font: 12px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
       scrollbar-width: thin; scrollbar-color: var(--accent-border) transparent;
     }
+
+    /* log row color */
+    .log-line { display: block; }
+    .log-success { color: #16a34a; font-weight: 600; }
+    .log-fail { color: #dc2626; font-weight: 600; }
+    .log-reset { color: #2563eb; font-weight: 600; }
+    .log-addon { color: #eab308; font-weight: 600; }
+
     .terminal-foot {
       display: flex; justify-content: space-between; gap: 12px; padding: 9px 18px;
       border-top: 1px solid var(--line); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
@@ -677,9 +685,15 @@
       var d = new Date();
       var pad = function (n) { return String(n).padStart(2, "0"); };
       var stamp = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
-      var cur = consoleNode.textContent || "";
-      var sep = cur.length > 0 && !cur.endsWith("\n") ? "\n" : "";
-      consoleNode.textContent = cur + sep + "[" + stamp + "] " + tag + " " + text + " (" + ratePct().toFixed(1) + "%)";
+      var line = document.createElement("span");
+      var cls = "log-line";
+      if (tag === "[SUCCESS]") cls += " log-success";
+      else if (tag === "[FAILED]") cls += " log-fail";
+      else if (tag === "[RESET]") cls += " log-reset";
+      else if (tag === "[ADDON]") cls += " log-addon";
+      line.className = cls;
+      line.textContent = "[" + stamp + "] " + tag + " " + text + " (" + ratePct().toFixed(1) + "%)";
+      consoleNode.appendChild(line);
       consoleNode.scrollTop = consoleNode.scrollHeight;
     }
 
