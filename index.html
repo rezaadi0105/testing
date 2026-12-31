@@ -31,17 +31,16 @@
       --term-text: #c0caf5;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body { min-height: 100%; margin: 0; }
     body {
-      min-height: 100vh;
       padding: 32px 22px;
       color: var(--text);
       background:
         radial-gradient(ellipse at 15% 0%, var(--bg-glow-1), transparent 42%),
         radial-gradient(ellipse at 100% 15%, var(--bg-glow-2), transparent 35%),
         var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 400 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       transition: background-color .25s ease, color .25s ease;
     }
     .shell { width: min(1120px, 100%); margin: 0 auto; }
@@ -86,29 +85,16 @@
     .control-select:focus { border-color: var(--accent); }
     .picker-action {
       padding: 3px 8px;
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      line-height: 1.25;
-      white-space: nowrap;
-      transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+      border: 1px solid var(--accent-border); border-radius: 999px;
+      background: var(--accent-bg); color: var(--accent);
+      font-size: 9.5px; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; cursor: pointer; line-height: 1.25;
+      white-space: nowrap; transition: background-color .18s ease, border-color .18s ease, color .18s ease;
     }
-    .picker-action:hover:not(:disabled) {
-      background: var(--accent);
-      color: var(--bg);
-    }
+    .picker-action:hover:not(:disabled) { background: var(--accent); color: var(--bg); }
     .picker-action:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-      border-color: var(--line);
-      color: var(--muted);
-      background: var(--panel-2);
+      opacity: .6; cursor: not-allowed;
+      border-color: var(--line); color: var(--muted); background: var(--panel-2);
     }
 
     .top-status {
@@ -124,87 +110,52 @@
     .intro { max-width: 650px; margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
 
     .cache-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(5, 9, 18, .86);
-      backdrop-filter: blur(12px);
+      position: fixed; inset: 0; z-index: 999; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(5, 9, 18, .86); backdrop-filter: blur(12px);
     }
     .cache-overlay.is-visible { display: flex; }
     .cache-box {
-      width: min(440px, 100%);
-      padding: 24px 22px;
-      border: 1px solid var(--accent-border);
-      border-radius: 18px;
+      width: min(440px, 100%); padding: 24px 22px;
+      border: 1px solid var(--accent-border); border-radius: 18px;
       background: linear-gradient(160deg, var(--panel), var(--panel-2));
-      box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
-      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .55); text-align: center;
     }
     .cache-title {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 750;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--accent);
+      margin: 0 0 6px; font-size: 14px; font-weight: 750;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
     }
     .cache-msg {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      min-height: 21px;
+      margin: 0 0 18px; font-size: 14px; color: var(--text);
+      font-variant-numeric: tabular-nums; min-height: 21px;
     }
     .cache-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, .45);
-      border: 1px solid var(--line);
-      overflow: hidden;
+      width: 100%; height: 8px; border-radius: 999px;
+      background: rgba(0, 0, 0, .45); border: 1px solid var(--line); overflow: hidden;
     }
     .cache-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent-glow);
+      height: 100%; width: 0%; border-radius: 999px;
+      background: var(--accent); box-shadow: 0 0 14px var(--accent-glow);
       transition: width .2s ease;
     }
     .cache-pct {
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-      font-variant-numeric: tabular-nums;
+      margin-top: 10px; font-size: 12px; font-weight: 700;
+      color: var(--text-soft); font-variant-numeric: tabular-nums;
     }
 
     .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 22px 0 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin: 22px 0 18px;
     }
     .meta-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px 18px 15px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 16px 18px 15px; border: 1px solid var(--line); border-radius: 16px;
       background: linear-gradient(160deg, var(--panel), var(--panel-2));
-      backdrop-filter: blur(14px);
-      overflow: hidden;
+      backdrop-filter: blur(14px); overflow: hidden;
       transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
     }
     .meta-card:hover {
-      border-color: var(--accent-border);
-      transform: translateY(-2px);
+      border-color: var(--accent-border); transform: translateY(-2px);
       box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .45);
     }
     .meta-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -229,8 +180,8 @@
     .meta-chip.is-accent { border-color: var(--accent-border); background: var(--accent-bg); color: var(--accent); }
     .meta-chip .chip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--status-dot); }
     .meta-foot { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .meta-line { height: 3px; width: 100%; border-radius: 999px; background: var(--panel-2); overflow: hidden; position: relative; }
-    .meta-line-accent { height: 100%; width: 36%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), transparent); opacity: .75; }
+    .meta-line { height: 3px; flex: 1; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
+    .meta-line-accent { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), transparent); opacity: .75; }
 
     .fw-range { display: inline-flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
     .fw-sep { color: var(--accent); font-weight: 500; font-size: 14px; opacity: .85; }
@@ -240,7 +191,7 @@
       padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px;
       background: var(--panel-2); color: var(--muted); font-size: 9.5px; font-weight: 700;
       letter-spacing: .07em; text-transform: uppercase; line-height: 1.4; cursor: pointer;
-      transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+      transition: color .18s ease, border-color .18s ease, background-color .18s ease, transform .1s ease;
     }
     .reset-btn:hover { color: var(--accent); border-color: var(--accent-border); background: var(--accent-bg); }
     .reset-btn:active { transform: scale(.96); }
@@ -256,8 +207,9 @@
     .rate-pill .pass-num { color: var(--success); font-weight: 750; }
     .rate-pill .fail-num { color: var(--fail); font-weight: 750; }
     .rate-track { display: flex; height: 3px; width: 100%; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
-    .rate-fill-pass { height: 100%; width: 0%; background: var(--accent); transition: width .3s cubic-bezier(.4, 0, .2, 1); }
-    .rate-fill-fail { height: 100%; width: 0%; background: var(--fail); opacity: .75; transition: width .3s cubic-bezier(.4, 0, .2, 1); }
+    .rate-fill-pass, .rate-fill-fail { height: 100%; width: 0%; transition: width .3s cubic-bezier(.4, 0, .2, 1); }
+    .rate-fill-pass { background: var(--accent); }
+    .rate-fill-fail { background: var(--fail); opacity: .75; }
 
     .terminal-card {
       width: 100%; overflow: hidden; border: 1px solid var(--accent-border);
@@ -279,7 +231,7 @@
     #console {
       display: block; width: 100%; height: 100%; margin: 0; padding: 12px 14px;
       overflow-y: auto; overflow-x: hidden; white-space: pre-wrap; word-break: break-word;
-      overflow-wrap: anywhere; resize: none; color: var(--term-text); background: transparent;
+      overflow-wrap: anywhere; color: var(--term-text); background: transparent;
       font: 12px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
       scrollbar-width: thin; scrollbar-color: var(--accent-border) transparent;
     }
@@ -287,8 +239,7 @@
       display: flex; justify-content: space-between; gap: 12px; padding: 9px 18px;
       border-top: 1px solid var(--line); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
     }
-    .term-foot-output { color: var(--accent); font-weight: 650; }
-    .term-foot-hint { color: var(--accent); font-weight: 600; }
+    .term-foot-output, .term-foot-hint { color: var(--accent); font-weight: 650; }
     .footer {
       max-width: 960px; margin: 0 auto; padding: 22px 12px 0;
       color: var(--muted); text-align: center; font-size: 12px; line-height: 1.65;
@@ -301,7 +252,6 @@
     @media (max-width: 900px) { .meta-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) {
       body { padding: 22px 14px; }
-      .top-controls { gap: 6px; }
       .control-select { max-width: 112px; }
       .control-select.is-narrow { max-width: 92px; }
       .top-status { padding: 7px 10px; font-size: 10px; }
@@ -309,7 +259,7 @@
       .meta-card { padding: 14px 16px; }
       .meta-value, .rate-pct { font-size: 18px; }
       .terminal-body { height: 150px; padding: 5px; }
-      #console { height: 100%; padding: 10px 12px; font-size: 11px; }
+      #console { padding: 10px 12px; font-size: 11px; }
       .terminal-foot { font-size: 9px; }
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -323,9 +273,7 @@
     <div class="cache-box">
       <p class="cache-title">Offline Cache</p>
       <p id="cache-msg" class="cache-msg">Preparing Offline Cache ...</p>
-      <div class="cache-track">
-        <div id="cache-fill" class="cache-fill"></div>
-      </div>
+      <div class="cache-track"><div id="cache-fill" class="cache-fill"></div></div>
       <div id="cache-pct" class="cache-pct">0%</div>
     </div>
   </div>
@@ -409,7 +357,7 @@
           <span class="meta-chip is-accent">x86-64</span>
         </div>
         <div class="meta-foot" aria-hidden="true">
-          <div class="meta-line"><div class="meta-line-accent" style="width: 42%;"></div></div>
+          <div class="meta-line"><div class="meta-line-accent" style="width:42%"></div></div>
         </div>
       </div>
 
@@ -425,21 +373,14 @@
             </span>
             <span class="meta-label">Firmware range</span>
           </div>
-          <span class="meta-chip">
-            <span class="chip-dot" aria-hidden="true"></span>
-            <span>Supported</span>
-          </span>
+          <span class="meta-chip"><span class="chip-dot" aria-hidden="true"></span><span>Supported</span></span>
         </div>
         <div class="meta-body">
-          <div class="meta-value fw-range">
-            <span>9.00</span>
-            <span class="fw-sep">→</span>
-            <span>14.02</span>
-          </div>
+          <div class="meta-value fw-range"><span>9.00</span><span class="fw-sep">→</span><span>14.02</span></div>
           <span class="meta-chip is-accent">Kernel</span>
         </div>
         <div class="meta-foot" aria-hidden="true">
-          <div class="meta-line"><div class="meta-line-accent" style="width: 68%;"></div></div>
+          <div class="meta-line"><div class="meta-line-accent" style="width:68%"></div></div>
         </div>
       </div>
 
@@ -454,13 +395,7 @@
             </span>
             <span class="meta-label">Success rate</span>
           </div>
-          <button
-            type="button"
-            id="reset-stats-btn"
-            class="reset-btn"
-            title="Reset success rate, success, and fail counters"
-            aria-label="Reset success rate, success, and fail counters"
-          >Reset</button>
+          <button type="button" id="reset-stats-btn" class="reset-btn" title="Reset success rate, success, and fail counters" aria-label="Reset success rate, success, and fail counters">Reset</button>
         </div>
         <div class="meta-body">
           <span class="rate-pct" id="rate-pct">0.0%</span>
@@ -503,6 +438,7 @@
     var THEME_KEY = "wobkot_theme";
     var themeSelect = document.getElementById("theme-select");
     var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    var rootStyle = document.documentElement.style;
 
     var PALETTES = [
       ["1", "Default", "#16161e", "rgba(122,162,247,.18)", "rgba(187,154,247,.11)", "rgba(26,27,38,.86)", "rgba(22,22,30,.72)", "rgba(122,162,247,.15)", "#787c99", "#c0caf5", "#a9b1d6", "#7aa2f7", "rgba(19,20,28,.95)", "rgba(31,35,53,.82)", "#c0caf5"],
@@ -527,47 +463,62 @@
       ["20", "Zinc Monolith", "#0a0b0e", "rgba(196,201,212,.16)", "rgba(138,148,166,.10)", "rgba(20,22,27,.87)", "rgba(14,16,20,.72)", "rgba(196,201,212,.15)", "#878f9e", "#f2f4f8", "#bcc2cf", "#c4c9d4", "rgba(8,9,12,.95)", "rgba(26,29,36,.82)", "#d6dce8"]
     ];
 
-    var THEMES = PALETTES.map(function (p) {
-      var acc = p[11];
-      return {
-        id: p[0], name: p[1],
-        vars: {
-          "--bg": p[2], "--bg-glow-1": p[3], "--bg-glow-2": p[4], "--panel": p[5], "--panel-2": p[6],
-          "--line": p[7], "--muted": p[8], "--text": p[9], "--text-soft": p[10], "--accent": acc,
-          "--accent-bg": "color-mix(in srgb, " + acc + " 11%, transparent)",
-          "--accent-border": "color-mix(in srgb, " + acc + " 34%, transparent)",
-          "--accent-glow": "color-mix(in srgb, " + acc + " 14%, transparent)",
-          "--status-dot": "#63e6a5", "--success": "#63e6a5", "--fail": "#f4728e",
-          "--term-bg": p[12], "--term-head": p[13],
-          "--term-body": "linear-gradient(145deg, " + p[6] + ", rgba(6,8,13,.96))", "--term-text": p[14]
-        }
-      };
-    });
-
-    var THEME_MAP = {};
-    THEMES.forEach(function (t) { THEME_MAP[t.id] = t; });
-
-    if (themeSelect) {
-      THEMES.forEach(function (t) {
+    var THEME_MAP = Object.create(null);
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < PALETTES.length; i++) {
+      var p = PALETTES[i];
+      THEME_MAP[p[0]] = p;
+      if (themeSelect) {
         var opt = document.createElement("option");
-        opt.value = t.id; opt.textContent = t.id + ". " + t.name;
-        themeSelect.appendChild(opt);
-      });
+        opt.value = p[0];
+        opt.textContent = p[0] + ". " + p[1];
+        frag.appendChild(opt);
+      }
+    }
+    if (themeSelect) themeSelect.appendChild(frag);
+
+    function readStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function writeStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
     }
 
     function applyTheme(themeId, persist) {
-      var theme = THEME_MAP[String(themeId)] || THEMES[0];
-      var style = document.documentElement.style;
-      Object.keys(theme.vars).forEach(function (k) { style.setProperty(k, theme.vars[k]); });
-      if (metaThemeColor) metaThemeColor.setAttribute("content", theme.vars["--bg"]);
-      if (themeSelect) themeSelect.value = theme.id;
-      window.wobkotTheme = Number(theme.id);
-      window.wobkotThemeName = theme.name;
-      if (persist !== false) { try { localStorage.setItem(THEME_KEY, theme.id); } catch (e) {} }
+      var p = THEME_MAP[String(themeId)] || PALETTES[0];
+      var acc = p[11];
+      rootStyle.setProperty("--bg", p[2]);
+      rootStyle.setProperty("--bg-glow-1", p[3]);
+      rootStyle.setProperty("--bg-glow-2", p[4]);
+      rootStyle.setProperty("--panel", p[5]);
+      rootStyle.setProperty("--panel-2", p[6]);
+      rootStyle.setProperty("--line", p[7]);
+      rootStyle.setProperty("--muted", p[8]);
+      rootStyle.setProperty("--text", p[9]);
+      rootStyle.setProperty("--text-soft", p[10]);
+      rootStyle.setProperty("--accent", acc);
+      rootStyle.setProperty("--accent-bg", "color-mix(in srgb, " + acc + " 11%, transparent)");
+      rootStyle.setProperty("--accent-border", "color-mix(in srgb, " + acc + " 34%, transparent)");
+      rootStyle.setProperty("--accent-glow", "color-mix(in srgb, " + acc + " 14%, transparent)");
+      rootStyle.setProperty("--status-dot", "#63e6a5");
+      rootStyle.setProperty("--success", "#63e6a5");
+      rootStyle.setProperty("--fail", "#f4728e");
+      rootStyle.setProperty("--term-bg", p[12]);
+      rootStyle.setProperty("--term-head", p[13]);
+      rootStyle.setProperty("--term-body", "linear-gradient(145deg, " + p[6] + ", rgba(6,8,13,.96))");
+      rootStyle.setProperty("--term-text", p[14]);
+
+      if (metaThemeColor) metaThemeColor.setAttribute("content", p[2]);
+      if (themeSelect) themeSelect.value = p[0];
+      window.wobkotTheme = Number(p[0]);
+      window.wobkotThemeName = p[1];
+      if (persist !== false) writeStorage(THEME_KEY, p[0]);
     }
 
-    if (themeSelect) { themeSelect.addEventListener("change", function () { applyTheme(this.value, true); }); }
-    try { applyTheme(localStorage.getItem(THEME_KEY) || "1", false); } catch (e) { applyTheme("1", false); }
+    if (themeSelect) {
+      themeSelect.addEventListener("change", function () { applyTheme(this.value, true); });
+    }
+    applyTheme(readStorage(THEME_KEY) || "1", false);
   })();
   </script>
 
@@ -632,15 +583,22 @@
     var addonBusy = false;
     var addonFailedKey = "";
 
+    function readStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function writeStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
     function toNonNegInt(val) {
       var n = Number(val);
-      return isFinite(n) && n > 0 ? Math.floor(n) : 0;
+      return isFinite(n) && n > 0 ? (n | 0) : 0;
     }
+    function pad2(n) { return n < 10 ? "0" + n : "" + n; }
 
     function loadStats() {
+      var raw = readStorage(STATS_KEY);
+      if (!raw) return;
       try {
-        var raw = localStorage.getItem(STATS_KEY);
-        if (!raw) return;
         var saved = JSON.parse(raw);
         if (saved && typeof saved === "object") {
           stats.success = toNonNegInt(saved.success != null ? saved.success : saved.pass);
@@ -648,16 +606,11 @@
         }
       } catch (e) {}
     }
-
-    function saveStats() {
-      try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {}
-    }
-
+    function saveStats() { writeStorage(STATS_KEY, JSON.stringify(stats)); }
     function ratePct() {
       var total = stats.success + stats.fail;
       return total > 0 ? Number(((stats.success / total) * 100).toFixed(1)) : 0;
     }
-
     function renderStats() {
       var total = stats.success + stats.fail;
       var r = ratePct();
@@ -671,22 +624,17 @@
       if (rateBarFillNode) rateBarFillNode.style.width = r + "%";
       if (rateFailFillNode) rateFailFillNode.style.width = failPct + "%";
     }
-
     function logLine(tag, text) {
       if (!consoleNode) return;
       var d = new Date();
-      var pad = function (n) { return String(n).padStart(2, "0"); };
-      var stamp = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
-      var cur = consoleNode.textContent || "";
-      var sep = cur.length > 0 && !cur.endsWith("\n") ? "\n" : "";
+      var stamp = pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+      var cur = consoleNode.textContent;
+      var sep = cur.length > 0 && cur.charCodeAt(cur.length - 1) !== 10 ? "\n" : "";
       consoleNode.textContent = cur + sep + "[" + stamp + "] " + tag + " " + text + " (" + ratePct().toFixed(1) + "%)";
       consoleNode.scrollTop = consoleNode.scrollHeight;
     }
 
-    function canRunAddon() {
-      return Boolean(henActive || window.wobkotHenActive);
-    }
-
+    function canRunAddon() { return Boolean(henActive || window.wobkotHenActive); }
     function syncAddonUI(overrideState) {
       if (!addonSelect || !addonRunBtn) return;
       var key = addonSelect.value;
@@ -696,29 +644,24 @@
       if (addonUnlockBtn) {
         addonUnlockBtn.style.display = (hasAddon && !unlocked && !addonBusy) ? "" : "none";
       }
-
       if (overrideState === "running" || addonBusy) {
         addonRunBtn.disabled = true;
         addonRunBtn.textContent = "Running";
         return;
       }
-
       if (!hasAddon) {
         addonRunBtn.disabled = true;
         addonRunBtn.textContent = "Idle";
         return;
       }
-
       if (!unlocked) {
         addonRunBtn.disabled = true;
         addonRunBtn.textContent = "Locked";
         return;
       }
-
       addonRunBtn.disabled = false;
       addonRunBtn.textContent = addonFailedKey === key ? "Retry" : "Run";
     }
-
     function setHenActive(active) {
       henActive = Boolean(active);
       window.wobkotHenActive = henActive;
@@ -771,7 +714,7 @@
       if (payloadSelect) payloadSelect.value = k;
       window.wobkotPayload = k;
       window.wobkotPayloadPath = PAYLOAD_PATHS[k];
-      if (persist !== false) { try { localStorage.setItem(PAYLOAD_KEY, k); } catch (e) {} }
+      if (persist !== false) writeStorage(PAYLOAD_KEY, k);
     }
     window.getSelectedPayloadPath = function () { return PAYLOAD_PATHS[currentPayload()]; };
     if (payloadSelect) {
@@ -787,7 +730,7 @@
       if (addonSelect) addonSelect.value = k;
       window.wobkotAddon = k;
       window.wobkotAddonPath = ADDON_PATHS[k] || "";
-      if (persist !== false) { try { localStorage.setItem(ADDON_KEY, k); } catch (e) {} }
+      if (persist !== false) writeStorage(ADDON_KEY, k);
       syncAddonUI();
     }
     window.wobkotGetSelectedAddon = currentAddon;
@@ -798,7 +741,6 @@
         addonFailedKey = "";
         var key = this.value;
         setAddon(key, true);
-
         var desc = ADDON_INFO[key] || "Addon selected.";
         var path = ADDON_PATHS[key];
         logLine("[ADDON]", key + (path ? " (" + path + ")" : "") + " — " + desc);
@@ -838,8 +780,8 @@
     }
 
     loadStats();
-    try { setPayload(localStorage.getItem(PAYLOAD_KEY) || "goldhen", false); } catch (e) { setPayload("goldhen", false); }
-    try { setAddon(localStorage.getItem(ADDON_KEY) || "none", false); } catch (e) { setAddon("none", false); }
+    setPayload(readStorage(PAYLOAD_KEY) || "goldhen", false);
+    setAddon(readStorage(ADDON_KEY) || "none", false);
     setHenActive(false);
     renderStats();
 
@@ -847,13 +789,17 @@
     var loadTimer = null;
     var overlayShown = false;
 
-    function loadMainScript() {
+    function scheduleMainScript(delay) {
       if (mainLoaded) return;
-      mainLoaded = true;
-      var s = document.createElement("script");
-      s.src = "src/main.js";
-      s.async = false;
-      document.body.appendChild(s);
+      if (loadTimer) clearTimeout(loadTimer);
+      loadTimer = setTimeout(function () {
+        if (mainLoaded) return;
+        mainLoaded = true;
+        var s = document.createElement("script");
+        s.src = "src/main.js";
+        s.async = false;
+        document.body.appendChild(s);
+      }, delay);
     }
 
     var cacheOverlay = document.getElementById("cache-overlay");
@@ -874,29 +820,20 @@
       if (cacheFill) cacheFill.style.width = percent + "%";
       if (cachePct) cachePct.textContent = percent + "%";
     }
-
     function finishSilent() {
       hideCacheOverlay();
-      if (!mainLoaded) {
-        if (loadTimer) clearTimeout(loadTimer);
-        loadTimer = setTimeout(loadMainScript, 150);
-      }
+      scheduleMainScript(150);
     }
-
     function onCacheComplete(label) {
       setCacheUI(100, label || "Cache Installed Successfully ✔");
       if (loadTimer) clearTimeout(loadTimer);
       loadTimer = setTimeout(function () {
         hideCacheOverlay();
-        loadMainScript();
+        scheduleMainScript(0);
       }, 600);
     }
-
     function blockMainScript(text) {
-      if (loadTimer) {
-        clearTimeout(loadTimer);
-        loadTimer = null;
-      }
+      if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
       showCacheOverlay();
       setCacheUI(0, text || "Cache installation failed");
     }
@@ -941,11 +878,8 @@
       appCache.addEventListener("updateready", function () {
         sawDownload = false;
         try { appCache.swapCache(); } catch (e) {}
-        if (overlayShown) {
-          onCacheComplete("Cache Updated Successfully ✔");
-        } else {
-          finishSilent();
-        }
+        if (overlayShown) onCacheComplete("Cache Updated Successfully ✔");
+        else finishSilent();
       }, false);
 
       appCache.addEventListener("noupdate", function () {
@@ -958,11 +892,8 @@
       }, false);
 
       appCache.addEventListener("error", function () {
-        if (sawDownload) {
-          blockMainScript("Cache installation failed");
-        } else {
-          finishSilent();
-        }
+        if (sawDownload) blockMainScript("Cache installation failed");
+        else finishSilent();
       }, false);
     }
   })();
