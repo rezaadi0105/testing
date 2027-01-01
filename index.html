@@ -41,7 +41,7 @@
     html, body { min-height: 100%; margin: 0; }
     body {
       min-height: 100vh;
-      padding: 32px 22px;
+      padding: 28px 22px;
       color: var(--text);
       background:
         radial-gradient(ellipse at 15% 0%, var(--bg-glow-1), transparent 42%),
@@ -50,10 +50,23 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       transition: background-color .25s ease, color .25s ease;
     }
+    body.is-addon-mode {
+      height: 100vh;
+      padding-bottom: 48px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
     .shell { width: min(1120px, 100%); margin: 0 auto; }
+    body.is-addon-mode .shell {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 14px; margin-bottom: 30px;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 24px; flex-shrink: 0;
     }
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex-shrink: 0; }
     .brand-mark {
@@ -91,7 +104,7 @@
     .control-select.is-narrow { max-width: 102px; }
     .control-select:focus { border-color: var(--accent); }
     .picker-action {
-      padding: 3px 8px;
+      padding: 4px 10px;
       border: 1px solid var(--accent-border);
       border-radius: 999px;
       background: var(--accent-bg);
@@ -129,109 +142,161 @@
     h1 span { color: var(--accent); }
     .intro { max-width: 650px; margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
 
-    .cache-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(5, 9, 18, .86);
-      backdrop-filter: blur(12px);
-    }
-    .cache-overlay.is-visible { display: flex; }
-    .cache-box {
-      width: min(440px, 100%);
-      padding: 24px 22px;
-      border: 1px solid var(--accent-border);
-      border-radius: 18px;
-      background: linear-gradient(160deg, var(--panel), var(--panel-2));
-      box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
-      text-align: center;
-    }
-    .cache-title {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 750;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .cache-msg {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      min-height: 21px;
-    }
-    .cache-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, .45);
-      border: 1px solid var(--line);
-      overflow: hidden;
-    }
-    .cache-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent-glow);
-      transition: width .2s ease;
-    }
-    .cache-pct {
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 22px 0 18px;
-    }
-    .meta-card {
-      position: relative;
+    /* Locked-height 2-column Addon View */
+    .addon-screen[hidden] { display: none; }
+    .addon-screen {
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 16px 18px 15px;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .addon-screen-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-shrink: 0;
+    }
+    .addon-screen-title {
+      margin: 0; font-size: 13px; font-weight: 750;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+    }
+    .addon-screen-sub {
+      margin: 2px 0 0; font-size: 11.5px; color: var(--text-soft);
+    }
+    .addon-shafts {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(220px, 290px) 1fr;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .addon-shaft {
       border: 1px solid var(--line);
       border-radius: 16px;
       background: linear-gradient(160deg, var(--panel), var(--panel-2));
-      backdrop-filter: blur(14px);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
       overflow: hidden;
+    }
+    .shaft-label {
+      padding: 2px 4px 8px;
+      font-size: 10px; font-weight: 750; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-shrink: 0;
+    }
+    .cat-stack, .addon-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-border) transparent;
+    }
+    .cat-btn {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--term-bg);
+      color: var(--text-soft);
+      font-size: 12px; font-weight: 650;
+      cursor: pointer; text-align: left; flex-shrink: 0;
+    }
+    .cat-btn:hover { border-color: var(--accent-border); color: var(--text); }
+    .cat-btn.is-active {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    .cat-count {
+      font-size: 10px; padding: 2px 7px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+    }
+    .addon-item {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--term-bg);
+      color: var(--text);
+      cursor: pointer; text-align: left; flex-shrink: 0;
+    }
+    .addon-item:hover:not(:disabled) {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+    }
+    .addon-item.is-failed {
+      border-color: color-mix(in srgb, var(--fail) 45%, transparent);
+    }
+    .addon-item:disabled { opacity: .55; cursor: not-allowed; }
+    .addon-item-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .addon-item-name { font-size: 12.5px; font-weight: 700; }
+    .addon-item-desc { font-size: 10.5px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 520px; }
+    .addon-item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .addon-item-file { font-size: 10px; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .addon-item-fw { font-size: 9.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .addon-status-strip {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      margin-bottom: 6px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--term-bg);
+      font-size: 11px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .cache-overlay {
+      position: fixed; inset: 0; z-index: 999; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(5, 9, 18, .86); backdrop-filter: blur(12px);
+    }
+    .cache-overlay.is-visible { display: flex; }
+    .cache-box {
+      width: min(440px, 100%); padding: 24px 22px;
+      border: 1px solid var(--accent-border); border-radius: 18px;
+      background: linear-gradient(160deg, var(--panel), var(--panel-2));
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .55); text-align: center;
+    }
+    .cache-title { margin: 0 0 6px; font-size: 14px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .cache-msg { margin: 0 0 18px; font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; min-height: 21px; }
+    .cache-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(0, 0, 0, .45); border: 1px solid var(--line); overflow: hidden; }
+    .cache-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); box-shadow: 0 0 14px var(--accent-glow); transition: width .2s ease; }
+    .cache-pct { margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 18px; }
+    .meta-card {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 16px 18px 15px; border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(160deg, var(--panel), var(--panel-2));
+      backdrop-filter: blur(14px); overflow: hidden;
       transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
     }
-    .meta-card:hover {
-      border-color: var(--accent-border);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .45);
-    }
+    .meta-card:hover { border-color: var(--accent-border); transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .45); }
     .meta-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .meta-title-wrap { display: inline-flex; align-items: center; gap: 8px; }
-    .meta-icon {
-      width: 24px; height: 24px; display: grid; place-items: center;
-      border-radius: 8px; border: 1px solid var(--accent-border);
-      background: var(--accent-bg); color: var(--accent); flex-shrink: 0;
-    }
-    .meta-icon svg {
-      width: 13px; height: 13px; stroke: currentColor; stroke-width: 2;
-      fill: none; stroke-linecap: round; stroke-linejoin: round;
-    }
+    .meta-icon { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--accent-border); background: var(--accent-bg); color: var(--accent); flex-shrink: 0; }
+    .meta-icon svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .meta-label { color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .meta-body { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 14px; }
     .meta-value { color: var(--text); font-size: 19px; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
-    .meta-chip {
-      display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
-      border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2);
-      color: var(--text-soft); font-size: 10px; font-weight: 600; letter-spacing: .04em; white-space: nowrap;
-    }
+    .meta-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text-soft); font-size: 10px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
     .meta-chip.is-accent { border-color: var(--accent-border); background: var(--accent-bg); color: var(--accent); }
     .meta-chip .chip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--status-dot); }
     .meta-foot { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -242,20 +307,11 @@
     .fw-sep { color: var(--accent); font-weight: 500; font-size: 14px; opacity: .85; }
 
     .rate-card { font-variant-numeric: tabular-nums; }
-    .reset-btn {
-      padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px;
-      background: var(--panel-2); color: var(--muted); font-size: 9.5px; font-weight: 700;
-      letter-spacing: .07em; text-transform: uppercase; line-height: 1.4; cursor: pointer;
-      transition: color .18s ease, border-color .18s ease, background-color .18s ease;
-    }
+    .reset-btn { padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); color: var(--muted); font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; line-height: 1.4; cursor: pointer; }
     .reset-btn:hover { color: var(--accent); border-color: var(--accent-border); background: var(--accent-bg); }
-    .reset-btn:active { transform: scale(.96); }
     .rate-pct { color: var(--text); font-size: 20px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
     .rate-pills { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 650; color: var(--text-soft); }
-    .rate-pill {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
-      border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line);
-    }
+    .rate-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); }
     .rate-pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; }
     .rate-pill.is-pass::before { background: var(--success); }
     .rate-pill.is-fail::before { background: var(--fail); }
@@ -265,15 +321,10 @@
     .rate-fill-pass { height: 100%; width: 0%; background: var(--accent); transition: width .3s cubic-bezier(.4, 0, .2, 1); }
     .rate-fill-fail { height: 100%; width: 0%; background: var(--fail); opacity: .75; transition: width .3s cubic-bezier(.4, 0, .2, 1); }
 
-    .terminal-card {
-      width: 100%; overflow: hidden; border: 1px solid var(--accent-border);
-      border-radius: 18px; background: var(--term-bg); box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
-    }
-    .terminal-head {
-      height: 48px; display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; padding: 0 18px; border-bottom: 1px solid var(--line);
-      background: var(--term-head); color: var(--term-text);
-    }
+    .terminal-card { width: 100%; overflow: hidden; border: 1px solid var(--accent-border); border-radius: 18px; background: var(--term-bg); box-shadow: 0 24px 80px rgba(0, 0, 0, .25); }
+    body.is-addon-mode .terminal-card,
+    body.is-addon-mode .footer { display: none; }
+    .terminal-head { height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 18px; border-bottom: 1px solid var(--line); background: var(--term-head); color: var(--term-text); }
     .terminal-title { display: flex; align-items: center; gap: 11px; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
     .term-log-label { color: var(--accent); }
     .traffic { display: flex; gap: 6px; }
@@ -282,45 +333,24 @@
     .traffic i:nth-child(3) { background: #4ade80; }
     .terminal-tag { color: var(--accent); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .terminal-body { height: 175px; padding: 6px; background: var(--term-body); overflow: hidden; }
-    #console {
-      display: block; width: 100%; height: 100%; margin: 0; padding: 12px 14px;
-      overflow-y: auto; overflow-x: hidden; white-space: pre-wrap; word-break: break-word;
-      overflow-wrap: anywhere; resize: none; color: var(--term-text); background: transparent;
-      font: 12px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      scrollbar-width: thin; scrollbar-color: var(--accent-border) transparent;
-    }
-    .terminal-foot {
-      display: flex; justify-content: space-between; gap: 12px; padding: 9px 18px;
-      border-top: 1px solid var(--line); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
-    }
+    #console { display: block; width: 100%; height: 100%; margin: 0; padding: 12px 14px; overflow-y: auto; overflow-x: hidden; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; resize: none; color: var(--term-text); background: transparent; font: 12px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace; scrollbar-width: thin; scrollbar-color: var(--accent-border) transparent; }
+    .terminal-foot { display: flex; justify-content: space-between; gap: 12px; padding: 9px 18px; border-top: 1px solid var(--line); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
     .term-foot-output { color: var(--accent); font-weight: 650; }
     .term-foot-hint { color: var(--accent); font-weight: 600; }
-    .footer {
-      max-width: 960px; margin: 0 auto; padding: 22px 12px 0;
-      color: var(--muted); text-align: center; font-size: 12px; line-height: 1.65;
-    }
+    .footer { max-width: 960px; margin: 0 auto; padding: 22px 12px 0; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.65; }
 
     @media (max-width: 1040px) {
       .topbar { flex-direction: column; align-items: stretch; }
       .top-controls { justify-content: flex-start; margin-left: 0; }
     }
-    @media (max-width: 900px) { .meta-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) {
-      body { padding: 22px 14px; }
-      .top-controls { gap: 6px; }
-      .control-select { max-width: 112px; }
-      .control-select.is-narrow { max-width: 92px; }
-      .top-status { padding: 7px 10px; font-size: 10px; }
-      .meta-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 21px; }
-      .meta-card { padding: 14px 16px; }
-      .meta-value, .rate-pct { font-size: 18px; }
-      .terminal-body { height: 150px; padding: 5px; }
-      #console { height: 100%; padding: 10px 12px; font-size: 11px; }
-      .terminal-foot { font-size: 9px; }
+    @media (max-width: 900px) {
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .addon-shafts { grid-template-columns: 1fr; grid-template-rows: 130px 1fr; }
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .brand-mark { animation: glow 4s ease-in-out infinite; }
-      @keyframes glow { 50% { box-shadow: 0 0 34px var(--accent-glow); } }
+    @media (max-width: 640px) {
+      body { padding: 20px 14px; }
+      body.is-addon-mode { padding-bottom: 42px; }
+      .meta-grid { grid-template-columns: 1fr; gap: 10px; }
     }
   </style>
 </head>
@@ -329,9 +359,7 @@
     <div class="cache-box">
       <p class="cache-title">Offline Cache</p>
       <p id="cache-msg" class="cache-msg">Preparing Offline Cache ...</p>
-      <div class="cache-track">
-        <div id="cache-fill" class="cache-fill"></div>
-      </div>
+      <div class="cache-track"><div id="cache-fill" class="cache-fill"></div></div>
       <div id="cache-pct" class="cache-pct">0%</div>
     </div>
   </div>
@@ -356,26 +384,8 @@
         </div>
 
         <div class="control-picker is-compact">
-          <label for="addon-select">Addon</label>
-          <select id="addon-select" class="control-select is-narrow" aria-label="Select Addon Payload">
-            <option value="none" selected>None</option>
-            <option value="ftp">FTP</option>
-            <option value="dbrebuild">Rebuild DB</option>
-            <option value="dbbackup">Backup DB</option>
-            <option value="dbrestore">Restore DB</option>
-            <option value="app2usb">App2USB</option>
-            <option value="dsupdates">Disable Updates</option>
-            <option value="enupdates">Enable Updates</option>
-            <option value="hisblocker">History Blocker</option>
-            <option value="disableaslr">Disable ASLR</option>
-            <option value="fan70">Threshold 70</option>
-            <option value="fan72">Threshold 72</option>
-            <option value="fan75">Threshold 75</option>
-            <option value="fan77">Threshold 77</option>
-            <option value="fan80">Threshold 80</option>
-          </select>
-          <button type="button" id="addon-run-btn" class="picker-action" disabled>Idle</button>
-          <button type="button" id="addon-unlock-btn" class="picker-action" title="Unlock addon if HEN is already active">Unlock</button>
+          <label for="addon-open-btn">Addon</label>
+          <button type="button" id="addon-open-btn" class="picker-action">Open</button>
         </div>
 
         <div class="control-picker">
@@ -390,115 +400,91 @@
       </div>
     </header>
 
-    <section class="hero" aria-labelledby="page-title">
-      <div class="eyebrow">PLAYSTATION 4 · EXPLOIT HOST V2.0 BY REZA</div>
-      <h1 id="page-title">System <span>Console</span></h1>
-      <p class="intro">Wobkot exploit host interface for supported PS4 firmware. Runtime output and process messages will appear in the console below.</p>
-    </section>
+    <div id="main-screen">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow">PLAYSTATION 4 · EXPLOIT HOST V2.0 BY REZA</div>
+        <h1 id="page-title">System <span>Console</span></h1>
+        <p class="intro">Wobkot exploit host interface for supported PS4 firmware. Runtime output and process messages will appear in the console below.</p>
+      </section>
 
-    <section class="meta-grid" aria-label="Host information">
-      <div class="meta-card">
-        <div class="meta-head">
-          <div class="meta-title-wrap">
-            <span class="meta-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="2" y="6" width="20" height="12" rx="3"></rect>
-                <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
-              </svg>
-            </span>
-            <span class="meta-label">Platform</span>
+      <section class="meta-grid" aria-label="Host information">
+        <div class="meta-card">
+          <div class="meta-head">
+            <div class="meta-title-wrap">
+              <span class="meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path></svg></span>
+              <span class="meta-label">Platform</span>
+            </div>
+            <span class="meta-chip">Orbis OS</span>
           </div>
-          <span class="meta-chip">Orbis OS</span>
+          <div class="meta-body"><div class="meta-value">PlayStation 4</div><span class="meta-chip is-accent">x86-64</span></div>
+          <div class="meta-foot" aria-hidden="true"><div class="meta-line"><div class="meta-line-accent" style="width: 42%;"></div></div></div>
         </div>
-        <div class="meta-body">
-          <div class="meta-value">PlayStation 4</div>
-          <span class="meta-chip is-accent">x86-64</span>
+
+        <div class="meta-card">
+          <div class="meta-head">
+            <div class="meta-title-wrap">
+              <span class="meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg></span>
+              <span class="meta-label">Firmware range</span>
+            </div>
+            <span class="meta-chip"><span class="chip-dot" aria-hidden="true"></span><span>Supported</span></span>
+          </div>
+          <div class="meta-body"><div class="meta-value fw-range"><span>9.00</span><span class="fw-sep">→</span><span>14.02</span></div><span class="meta-chip is-accent">Kernel</span></div>
+          <div class="meta-foot" aria-hidden="true"><div class="meta-line"><div class="meta-line-accent" style="width: 68%;"></div></div></div>
         </div>
-        <div class="meta-foot" aria-hidden="true">
-          <div class="meta-line"><div class="meta-line-accent" style="width: 42%;"></div></div>
+
+        <div class="meta-card rate-card" aria-label="Exploit success rate">
+          <div class="meta-head">
+            <div class="meta-title-wrap">
+              <span class="meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+              <span class="meta-label">Success rate</span>
+            </div>
+            <button type="button" id="reset-stats-btn" class="reset-btn">Reset</button>
+          </div>
+          <div class="meta-body">
+            <span class="rate-pct" id="rate-pct">0.0%</span>
+            <div class="rate-pills">
+              <span class="rate-pill is-pass">PASS <span class="pass-num" id="pass-count">0</span></span>
+              <span class="rate-pill is-fail">FAIL <span class="fail-num" id="fail-count">0</span></span>
+            </div>
+          </div>
+          <div class="meta-foot" aria-hidden="true">
+            <div class="rate-track"><div class="rate-fill-pass" id="rate-bar-fill"></div><div class="rate-fill-fail" id="rate-fail-fill"></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="addon-screen" class="addon-screen" aria-label="Addon Manager" hidden>
+      <div class="addon-screen-head">
+        <div>
+          <h1 class="addon-screen-title">Addon Manager</h1>
+          <p class="addon-screen-sub">Select a category on the left, then click an addon on the right to inject.</p>
+        </div>
+        <button type="button" id="addon-back-btn" class="picker-action">← Back to Console</button>
+      </div>
+
+      <div class="addon-shafts">
+        <div class="addon-shaft" aria-label="Addon Categories">
+          <div class="shaft-label"><span>Categories</span></div>
+          <div id="addon-cat-stack" class="cat-stack"></div>
+        </div>
+
+        <div class="addon-shaft" aria-label="Addon Payloads">
+          <div class="shaft-label"><span id="addon-shaft-title">Payloads</span><span id="addon-busy-badge">Ready</span></div>
+          <div id="addon-item-list" class="addon-list"></div>
         </div>
       </div>
 
-      <div class="meta-card">
-        <div class="meta-head">
-          <div class="meta-title-wrap">
-            <span class="meta-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                <rect x="9" y="9" width="6" height="6"></rect>
-                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-              </svg>
-            </span>
-            <span class="meta-label">Firmware range</span>
-          </div>
-          <span class="meta-chip">
-            <span class="chip-dot" aria-hidden="true"></span>
-            <span>Supported</span>
-          </span>
-        </div>
-        <div class="meta-body">
-          <div class="meta-value fw-range">
-            <span>9.00</span>
-            <span class="fw-sep">→</span>
-            <span>14.02</span>
-          </div>
-          <span class="meta-chip is-accent">Kernel</span>
-        </div>
-        <div class="meta-foot" aria-hidden="true">
-          <div class="meta-line"><div class="meta-line-accent" style="width: 68%;"></div></div>
-        </div>
-      </div>
-
-      <div class="meta-card rate-card" aria-label="Exploit success rate">
-        <div class="meta-head">
-          <div class="meta-title-wrap">
-            <span class="meta-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-                <polyline points="16 7 22 7 22 13"></polyline>
-              </svg>
-            </span>
-            <span class="meta-label">Success rate</span>
-          </div>
-          <button
-            type="button"
-            id="reset-stats-btn"
-            class="reset-btn"
-            title="Reset success rate, success, and fail counters"
-            aria-label="Reset success rate, success, and fail counters"
-          >Reset</button>
-        </div>
-        <div class="meta-body">
-          <span class="rate-pct" id="rate-pct">0.0%</span>
-          <div class="rate-pills">
-            <span class="rate-pill is-pass">PASS <span class="pass-num" id="pass-count">0</span></span>
-            <span class="rate-pill is-fail">FAIL <span class="fail-num" id="fail-count">0</span></span>
-          </div>
-        </div>
-        <div class="meta-foot" aria-hidden="true">
-          <div class="rate-track">
-            <div class="rate-fill-pass" id="rate-bar-fill"></div>
-            <div class="rate-fill-fail" id="rate-fail-fill"></div>
-          </div>
-        </div>
-      </div>
+      <div id="addon-status-strip" class="addon-status-strip">Ready — click an addon to inject.</div>
     </section>
 
     <section class="terminal-card" aria-label="Runtime console">
       <div class="terminal-head">
-        <div class="terminal-title">
-          <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="term-log-label">EXECUTION LOG</span>
-        </div>
+        <div class="terminal-title"><span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-log-label">EXECUTION LOG</span></div>
         <span class="terminal-tag">WOBKOT / SYSTEM</span>
       </div>
-      <div class="terminal-body">
-        <pre id="console" aria-live="polite"></pre>
-      </div>
-      <div class="terminal-foot">
-        <span class="term-foot-output">● Console output</span>
-        <span class="term-foot-hint">Keep this page open while running</span>
-      </div>
+      <div class="terminal-body"><pre id="console" aria-live="polite"></pre></div>
+      <div class="terminal-foot"><span class="term-foot-output">● Console output</span><span class="term-foot-hint">Keep this page open while running</span></div>
     </section>
 
     <footer class="footer">Credits: Nathan Fargo, ufm42, nhk, Dr.Yenyen, AlAzif, ArabPixel, synacktiv, cow, idlesauce, jordy, ChendoChap, sonic-iso, SISTRo, m0zz, ItsJokerZz</footer>
@@ -580,9 +566,15 @@
   <script>
   (function () {
     var payloadSelect = document.getElementById("payload-select");
-    var addonSelect = document.getElementById("addon-select");
-    var addonRunBtn = document.getElementById("addon-run-btn");
-    var addonUnlockBtn = document.getElementById("addon-unlock-btn");
+    var addonOpenBtn = document.getElementById("addon-open-btn");
+    var addonBackBtn = document.getElementById("addon-back-btn");
+    var mainScreen = document.getElementById("main-screen");
+    var addonScreen = document.getElementById("addon-screen");
+    var addonCatStack = document.getElementById("addon-cat-stack");
+    var addonItemList = document.getElementById("addon-item-list");
+    var addonShaftTitle = document.getElementById("addon-shaft-title");
+    var addonBusyBadge = document.getElementById("addon-busy-badge");
+    var addonStatusStrip = document.getElementById("addon-status-strip");
     var ratePctNode = document.getElementById("rate-pct");
     var passCountNode = document.getElementById("pass-count");
     var failCountNode = document.getElementById("fail-count");
@@ -600,43 +592,77 @@
       goldhen: "payloads/hen/goldhen.bin",
       nexhen: "payloads/hen/nexhen.bin"
     };
-    var ADDON_PATHS = {
-      ftp: "payloads/bins/ftp.bin",
-      dbrebuild: "payloads/bins/dbrebuild.bin",
-      dbbackup: "payloads/bins/dbbackup.bin",
-      dbrestore: "payloads/bins/dbrestore.bin",
-      app2usb: "payloads/bins/app2usb.bin",
-      dsupdates: "payloads/bins/disableupdates.bin",
-      enupdates: "payloads/bins/enupdates.bin",
-      hisblocker: "payloads/bins/historyblocker.bin",
-      disableaslr: "payloads/bins/disableaslr.bin",
-      fan70: "payloads/fanthreshold/fan70.bin",
-      fan72: "payloads/fanthreshold/fan72.bin",
-      fan75: "payloads/fanthreshold/fan75.bin",
-      fan77: "payloads/fanthreshold/fan77.bin",
-      fan80: "payloads/fanthreshold/fan80.bin"
-    };
-    var ADDON_INFO = {
-      none: "No addon selected; the Run button is locked (Idle).",
-      ftp: "FTP Server (ftp.bin) — Enables file transfer access to the PS4 over the network (FTP port).",
-      dbrebuild: "Rebuild DB (dbrebuild.bin) — Rebuilds the PS4 content/game database (useful when icons or lists are broken), need Enable PayLoader Server.",
-      dbbackup: "Backup DB (dbbackup.bin) — Creates a backup of the PS4 system and game database.",
-      dbrestore: "Restore DB (dbrestore.bin) — Restores the PS4 database from a previously saved backup.",
-      app2usb: "App2USB (app2usb.bin) — Moved installed PS4 games/apps and data to a USB storage drive.",
-      dsupdates: "Disable Updates (disableupdates.bin) — Blocks and disables automatic PS4 firmware updates.",
-      enupdates: "Enable Updates (enupdates.bin) — Re-enables automatic PS4 firmware updates.",
-      hisblocker: "History Blocker (historyblocker.bin) — Blocks the PS4 browser history and auto-open behavior.",
-      disableaslr: "Disable ASLR (disableaslr.bin) — Disables the ASLR (Address space layout randomization) to make working with memory easier/repeatable.",
-      fan70: "Fan Threshold 70°C (fan70.bin) — Targets a 70°C thermal ceiling for cooler operation.",
-      fan72: "Fan Threshold 72°C (fan72.bin) — Targets a 72°C thermal ceiling.",
-      fan75: "Fan Threshold 75°C (fan75.bin) — Targets a 75°C thermal ceiling.",
-      fan77: "Fan Threshold 77°C (fan77.bin) — Targets a 77°C thermal ceiling.",
-      fan80: "Fan Threshold 80°C (fan80.bin) — Targets an 80°C thermal ceiling for quieter fan curves."
-    };
 
-    var henActive = false;
+    var DEFAULT_ADDON_FW = "4.73 - 14.05";
+
+    var ADDON_CATALOG = [
+      {
+        id: "database",
+        label: "Database",
+        items: [
+          { key: "dbrebuild", label: "Rebuild DB", file: "dbrebuild.bin", path: "payloads/bins/dbrebuild.bin", fw: DEFAULT_ADDON_FW, desc: "Rebuilds DB (needs Enable PayLoader Server !!)." },
+          { key: "dbbackup", label: "Backup DB", file: "dbbackup.bin", path: "payloads/bins/dbbackup.bin", fw: DEFAULT_ADDON_FW, desc: "Creates a backup of the PS4 database." },
+          { key: "dbrestore", label: "Restore DB", file: "dbrestore.bin", path: "payloads/bins/dbrestore.bin", fw: DEFAULT_ADDON_FW, desc: "Restores DB from a saved backup." }
+        ]
+      },
+      {
+        id: "fan",
+        label: "Fan Threshold",
+        items: [70, 72, 75, 77, 80].map(function (t) {
+          return {
+            key: "fan" + t,
+            label: "Threshold " + t,
+            file: "fan" + t + ".bin",
+            path: "payloads/fanthreshold/fan" + t + ".bin",
+            fw: DEFAULT_ADDON_FW,
+            desc: "Targets a " + t + "°C thermal ceiling."
+          };
+        })
+      },
+      {
+        id: "homebrew",
+        label: "Homebrew",
+        items: [
+          { key: "itemzflowv109", label: "Itemzflow v1.09", file: "itemzflowv109.bin", path: "payloads/homebrew/itemzflowv109.bin", fw: DEFAULT_ADDON_FW, desc: "Injects Itemzflow v1.09 homebrew launcher (needs Enable PayLoader Server + Internet !!)." },
+          { key: "onlinestoreinstaller", label: "Online Store Installer", file: "onlinestoreinstaller.bin", path: "payloads/homebrew/onlinestoreinstaller.bin", fw: DEFAULT_ADDON_FW, desc: "Install Homebrew Online Store package (needs Enable PayLoader Server + Internet !!)." },
+          { key: "vafinstallslop", label: "VAF Install Slop", file: "vafinstallslop.bin", path: "payloads/homebrew/vafinstallslop.bin", fw: "7.00 - 13.04", desc: "Vue After Sloop installer payload (needs Enable PayLoader Server + Internet !!)." },
+          { key: "vue124installer", label: "VUE 1.24 Installer", file: "vue124installer.bin", path: "payloads/homebrew/vue124installer.bin", fw: DEFAULT_ADDON_FW, desc: "Installs VUE v1.24 payload (needs Enable PayLoader Server + Internet !!)." },
+          { key: "vuebaseinstaller", label: "VUE Base Installer", file: "vuebaseinstaller.bin", path: "payloads/homebrew/vuebaseinstaller.bin", fw: DEFAULT_ADDON_FW, desc: "Installs VUE base payload (needs Enable PayLoader Server + Internet !!)." }
+        ]
+      },
+      {
+        id: "tools",
+        label: "Tools & Storage",
+        items: [
+          { key: "ftp", label: "FTP", file: "ftp.bin", path: "payloads/bins/ftp.bin", fw: DEFAULT_ADDON_FW, desc: "Enables FTP file transfer access." },
+          { key: "app2usb", label: "App2USB", file: "app2usb.bin", path: "payloads/bins/app2usb.bin", fw: DEFAULT_ADDON_FW, desc: "Moves installed apps and data to USB." }
+        ]
+      },
+      {
+        id: "updates",
+        label: "Updates & Patches",
+        items: [
+          { key: "dsupdates", label: "Disable Updates", file: "disableupdates.bin", path: "payloads/bins/disableupdates.bin", fw: DEFAULT_ADDON_FW, desc: "Blocks automatic PS4 firmware updates." },
+          { key: "enupdates", label: "Enable Updates", file: "enupdates.bin", path: "payloads/bins/enupdates.bin", fw: DEFAULT_ADDON_FW, desc: "Re-enables automatic PS4 firmware updates." },
+          { key: "hisblocker", label: "History Blocker", file: "historyblocker.bin", path: "payloads/bins/historyblocker.bin", fw: DEFAULT_ADDON_FW, desc: "Blocks browser history and auto-open." },
+          { key: "disableaslr", label: "Disable ASLR", file: "disableaslr.bin", path: "payloads/bins/disableaslr.bin", fw: DEFAULT_ADDON_FW, desc: "Disables ASLR for repeatable memory work." }
+        ]
+      }
+    ].sort(function (a, b) {
+      return a.label.localeCompare(b.label, "en", { sensitivity: "base" });
+    });
+
+    var ADDON_BY_KEY = {};
+    ADDON_CATALOG.forEach(function (cat) {
+      cat.items.forEach(function (item) {
+        ADDON_BY_KEY[item.key] = item;
+      });
+    });
+
     var addonBusy = false;
     var addonFailedKey = "";
+    var activeCatId = ADDON_CATALOG[0].id;
+    var selectedAddonKey = "none";
 
     function toNonNegInt(val) {
       var n = Number(val);
@@ -679,56 +705,102 @@
     }
 
     function logLine(tag, text) {
-      if (!consoleNode) return;
       var d = new Date();
       var pad = function (n) { return String(n).padStart(2, "0"); };
       var stamp = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      var line = "[" + stamp + "] " + tag + " " + text + " (" + ratePct().toFixed(1) + "%)";
+      if (addonStatusStrip) addonStatusStrip.textContent = line;
+      if (!consoleNode) return;
       var cur = consoleNode.textContent || "";
       var sep = cur.length > 0 && !cur.endsWith("\n") ? "\n" : "";
-      consoleNode.textContent = cur + sep + "[" + stamp + "] " + tag + " " + text + " (" + ratePct().toFixed(1) + "%)";
+      consoleNode.textContent = cur + sep + line;
       consoleNode.scrollTop = consoleNode.scrollHeight;
     }
 
-    function canRunAddon() {
-      return Boolean(henActive || window.wobkotHenActive);
+    function setScreen(mode) {
+      var showAddons = mode === "addons";
+      document.body.classList.toggle("is-addon-mode", showAddons);
+      if (mainScreen) mainScreen.hidden = showAddons;
+      if (addonScreen) addonScreen.hidden = !showAddons;
+      if (addonOpenBtn) addonOpenBtn.textContent = showAddons ? "Console" : "Open";
+      renderAddonShafts();
     }
 
-    function syncAddonUI(overrideState) {
-      if (!addonSelect || !addonRunBtn) return;
-      var key = addonSelect.value;
-      var hasAddon = Boolean(ADDON_PATHS[key]);
-      var unlocked = canRunAddon();
+    function renderAddonShafts() {
+      if (!addonCatStack || !addonItemList) return;
 
-      if (addonUnlockBtn) {
-        addonUnlockBtn.style.display = (hasAddon && !unlocked && !addonBusy) ? "" : "none";
+      if (addonBusyBadge) {
+        addonBusyBadge.textContent = addonBusy ? "Injecting..." : "Ready";
+        addonBusyBadge.style.color = addonBusy ? "var(--accent)" : "var(--muted)";
       }
 
-      if (overrideState === "running" || addonBusy) {
-        addonRunBtn.disabled = true;
-        addonRunBtn.textContent = "Running";
-        return;
+      addonCatStack.innerHTML = "";
+      var currentCat = ADDON_CATALOG[0];
+
+      ADDON_CATALOG.forEach(function (cat) {
+        if (cat.id === activeCatId) currentCat = cat;
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (cat.id === activeCatId ? " is-active" : "");
+
+        var lbl = document.createElement("span");
+        lbl.textContent = cat.label;
+        var cnt = document.createElement("span");
+        cnt.className = "cat-count";
+        cnt.textContent = String(cat.items.length);
+
+        btn.appendChild(lbl);
+        btn.appendChild(cnt);
+        btn.addEventListener("click", function () {
+          activeCatId = cat.id;
+          renderAddonShafts();
+        });
+        addonCatStack.appendChild(btn);
+      });
+
+      if (addonShaftTitle) {
+        addonShaftTitle.textContent = currentCat.label;
       }
 
-      if (!hasAddon) {
-        addonRunBtn.disabled = true;
-        addonRunBtn.textContent = "Idle";
-        return;
-      }
+      addonItemList.innerHTML = "";
+      currentCat.items.forEach(function (item) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "addon-item" + (addonFailedKey === item.key ? " is-failed" : "");
+        btn.disabled = addonBusy;
 
-      if (!unlocked) {
-        addonRunBtn.disabled = true;
-        addonRunBtn.textContent = "Locked";
-        return;
-      }
+        var main = document.createElement("div");
+        main.className = "addon-item-main";
+        var name = document.createElement("span");
+        name.className = "addon-item-name";
+        name.textContent = item.label;
+        var desc = document.createElement("span");
+        desc.className = "addon-item-desc";
+        desc.textContent = item.desc;
+        main.appendChild(name);
+        main.appendChild(desc);
 
-      addonRunBtn.disabled = false;
-      addonRunBtn.textContent = addonFailedKey === key ? "Retry" : "Run";
-    }
+        var right = document.createElement("div");
+        right.className = "addon-item-right";
+        var file = document.createElement("span");
+        file.className = "addon-item-file";
+        file.textContent = item.file;
+        right.appendChild(file);
+        if (item.fw) {
+          var fw = document.createElement("span");
+          fw.className = "addon-item-fw";
+          fw.textContent = "FW " + item.fw;
+          right.appendChild(fw);
+        }
 
-    function setHenActive(active) {
-      henActive = Boolean(active);
-      window.wobkotHenActive = henActive;
-      syncAddonUI();
+        btn.appendChild(main);
+        btn.appendChild(right);
+        btn.addEventListener("click", function () {
+          runAddonImmediate(item.key);
+        });
+        addonItemList.appendChild(btn);
+      });
     }
 
     function record(type, msg) {
@@ -737,7 +809,6 @@
         saveStats();
         renderStats();
         logLine("[SUCCESS]", msg || "Exploit succeeded");
-        setHenActive(true);
       } else if (type === "fail") {
         stats.fail += 1;
         saveStats();
@@ -749,7 +820,6 @@
         addonFailedKey = "";
         saveStats();
         renderStats();
-        setHenActive(false);
         logLine("[RESET]", msg || "Success rate, success, and fail counters reset");
       }
       return { success: stats.success, fail: stats.fail, rate: ratePct() };
@@ -758,13 +828,19 @@
     window.wobkotExploitSuccess = function (m) { return record("pass", m); };
     window.wobkotExploitFail = function (m) { return record("fail", m); };
     window.wobkotResetStats = function (m) { return record("reset", m); };
-    window.wobkotSetHenActive = setHenActive;
+    window.wobkotSetHenActive = function (active) { window.wobkotHenActive = Boolean(active); };
     if (resetStatsBtn) resetStatsBtn.addEventListener("click", function () { window.wobkotResetStats(); });
 
-    if (addonUnlockBtn) {
-      addonUnlockBtn.addEventListener("click", function () {
-        setHenActive(true);
-        logLine("[ADDON]", "Unlocked manually (assuming HEN is already active)");
+    if (addonOpenBtn) {
+      addonOpenBtn.addEventListener("click", function () {
+        var isAddons = addonScreen && !addonScreen.hidden;
+        setScreen(isAddons ? "main" : "addons");
+      });
+    }
+
+    if (addonBackBtn) {
+      addonBackBtn.addEventListener("click", function () {
+        setScreen("main");
       });
     }
 
@@ -784,66 +860,52 @@
       payloadSelect.addEventListener("change", function () { setPayload(this.value, true); });
     }
 
-    function currentAddon() {
-      var v = addonSelect ? addonSelect.value : "none";
-      return (v === "none" || ADDON_PATHS[v]) ? v : "none";
-    }
     function setAddon(key, persist) {
-      var k = (key === "none" || ADDON_PATHS[key]) ? key : "none";
-      if (addonSelect) addonSelect.value = k;
+      var k = (key === "none" || ADDON_BY_KEY[key]) ? key : "none";
+      selectedAddonKey = k;
       window.wobkotAddon = k;
-      window.wobkotAddonPath = ADDON_PATHS[k] || "";
+      window.wobkotAddonPath = k !== "none" ? ADDON_BY_KEY[k].path : "";
       if (persist !== false) { try { localStorage.setItem(ADDON_KEY, k); } catch (e) {} }
-      syncAddonUI();
+      renderAddonShafts();
     }
-    window.wobkotGetSelectedAddon = currentAddon;
-    window.wobkotGetSelectedAddonPath = function () { return ADDON_PATHS[currentAddon()] || ""; };
+    window.wobkotGetSelectedAddon = function () { return selectedAddonKey; };
+    window.wobkotGetSelectedAddonPath = function () {
+      return selectedAddonKey !== "none" && ADDON_BY_KEY[selectedAddonKey]
+        ? ADDON_BY_KEY[selectedAddonKey].path
+        : "";
+    };
 
-    if (addonSelect) {
-      addonSelect.addEventListener("change", function () {
+    function runAddonImmediate(key) {
+      var item = ADDON_BY_KEY[key];
+      if (!item || addonBusy) return;
+
+      setAddon(key, true);
+      addonBusy = true;
+      addonFailedKey = "";
+      renderAddonShafts();
+      logLine("[ADDON]", "Injecting " + key + " (" + item.path + (item.fw ? ", FW " + item.fw : "") + ")");
+
+      var runner = typeof window.wobkotInjectAddon === "function"
+        ? window.wobkotInjectAddon(item.path, key)
+        : Promise.reject(new Error("Addon injector not ready yet"));
+
+      Promise.resolve(runner).then(function () {
+        addonBusy = false;
         addonFailedKey = "";
-        var key = this.value;
-        setAddon(key, true);
-
-        var desc = ADDON_INFO[key] || "Addon selected.";
-        var path = ADDON_PATHS[key];
-        logLine("[ADDON]", key + (path ? " (" + path + ")" : "") + " — " + desc);
-      });
-    }
-
-    if (addonRunBtn) {
-      addonRunBtn.addEventListener("click", function () {
-        if (!canRunAddon() || !addonSelect || addonBusy) return;
-        var key = currentAddon();
-        var path = ADDON_PATHS[key];
-        if (!path) return;
-
-        addonBusy = true;
-        syncAddonUI("running");
-        logLine("[ADDON]", "Running " + key + " (" + path + ")");
-
-        var runner = typeof window.wobkotInjectAddon === "function"
-          ? window.wobkotInjectAddon(path, key)
-          : Promise.reject(new Error("load_bin addon runner not ready yet"));
-
-        Promise.resolve(runner).then(function () {
-          addonBusy = false;
-          addonFailedKey = "";
-          setAddon("none", true);
-          logLine("[ADDON]", key + " finished (addon reset to none)");
-        }).catch(function (err) {
-          addonBusy = false;
-          addonFailedKey = key;
-          logLine("[ADDON]", key + " failed: " + (err && err.message ? err.message : err));
-          syncAddonUI();
-        });
+        setAddon("none", true);
+        logLine("[ADDON]", key + " injected");
+      }).catch(function (err) {
+        addonBusy = false;
+        addonFailedKey = key;
+        logLine("[ADDON]", key + " failed: " + (err && err.message ? err.message : err));
+        renderAddonShafts();
       });
     }
 
     loadStats();
     try { setPayload(localStorage.getItem(PAYLOAD_KEY) || "goldhen", false); } catch (e) { setPayload("goldhen", false); }
     try { setAddon(localStorage.getItem(ADDON_KEY) || "none", false); } catch (e) { setAddon("none", false); }
-    setHenActive(false);
+    setScreen("main");
     renderStats();
   })();
   </script>
